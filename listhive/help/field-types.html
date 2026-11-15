@@ -28,7 +28,7 @@
   <main>
 <span class="eyebrow libs">Libraries</span>
 <h1>Field types</h1>
-<p class="lede">Every field in a library has a type. The type decides how you enter the value and how ListHive shows it. There are 16 types. Between them, the <strong>Recipe Box</strong> and <strong>Kitchen Suppliers</strong> libraries use all of them.</p>
+<p class="lede">Every field in a library has a type. The type decides how you enter the value and how ListHive shows it. There are 19 types. Between them, the <strong>Recipe Box</strong> and <strong>Kitchen Suppliers</strong> libraries use most of them.</p>
 
 <div class="table-wrap">
 <table>
@@ -36,6 +36,7 @@
   <tbody>
     <tr><td><code>text</code></td><td>Short text: names, titles, codes</td><td>A one-line box</td><td>Label and value on one row</td><td>Recipe: <em>Greek Salad</em></td></tr>
     <tr><td><code>multiline_text</code></td><td>Longer text with line breaks</td><td>A bigger box</td><td>A block of text under the label</td><td>Ingredients, Method</td></tr>
+    <tr><td><code>tagged_text</code></td><td>Text with small notes above words: chords over lyrics, pronunciation, numbering</td><td>Type a tag in square brackets before its word, e.g. <code>[G]Amazing</code>; the <span class="ui">[ ]</span> button inserts one</td><td>Each tag sits above the first letter of its word. See <a href="#tagged-text">Tagged text</a></td><td>Lyrics</td></tr>
     <tr><td><code>number</code></td><td>Amounts, counts, prices, minutes</td><td>A number keypad</td><td>Right-aligned value</td><td>Time (min): <em>15</em></td></tr>
     <tr><td><code>date</code></td><td>Dates</td><td>Type as <code>YYYY-MM-DD</code>, e.g. <code>2026-10-02</code></td><td>As entered</td><td>Next Order</td></tr>
     <tr><td><code>boolean</code></td><td>Yes / no questions</td><td>A switch</td><td>A green <em>Yes</em> or red <em>No</em> chip</td><td>Favourite, Open Sundays</td></tr>
@@ -47,8 +48,10 @@
     <tr><td><code>audio</code></td><td>A sound or voice recording</td><td><span class="ui">Choose Audio</span></td><td>A built-in player with speed buttons</td><td>Voice Memo</td></tr>
     <tr><td><code>file</code></td><td>Any document: PDF, spreadsheet…</td><td><span class="ui">Choose File</span></td><td>Icon, file type and an <span class="ui">Open File</span> button</td><td>Price List (PDF)</td></tr>
     <tr><td><code>url</code></td><td>Web links</td><td>A web address keyboard</td><td>A link that opens your browser</td><td>Source</td></tr>
+    <tr><td><code>url_group</code></td><td>Several web links</td><td>One box per link: <span class="ui">Add Link</span>, or <span class="ui">Paste</span> to add links from the clipboard</td><td>A rotating banner, one card per link, with dots showing how many there are; swipe or tap a dot to move, tap a card to open it</td><td>Videos: <em>3 links</em></td></tr>
     <tr><td><code>email</code></td><td>Email addresses</td><td>An email keyboard</td><td>The address; double-tap to copy</td><td>Email</td></tr>
     <tr><td><code>phone</code></td><td>Phone numbers</td><td>A phone keypad</td><td>The number; double-tap to copy</td><td>Phone</td></tr>
+    <tr><td><code>summary</code></td><td>A total, count or other figure worked out from another field</td><td>Nothing to fill in on items: you pick a field and one or more summary types once</td><td>A summary card at the bottom of a list. See <a href="#summary">Summary fields</a></td><td>Total time: <em>Sum of Time (min)</em></td></tr>
     <tr><td><code>gps_location</code></td><td>A place on the map</td><td>Paste coordinates such as <code>47.6097, -122.3422</code>, or a maps link</td><td>A 📍 link that opens your maps app</td><td>Location</td></tr>
   </tbody>
 </table>
@@ -59,10 +62,71 @@
   <figure class="shot"><img src="img/lib-10-supplier-item-2.webp" alt="Further down the supplier: yes/no, date, PDF file, audio player and notes" width="600" height="1224" loading="lazy"><figcaption>Yes/no, date, a PDF, a voice memo and notes</figcaption></figure>
 </div>
 
+<h2 id="tagged-text">Tagged text</h2>
+<p>A <code>tagged_text</code> field shows short tags above the words they belong to. Put the tag in square brackets <strong>right before</strong> the word. Each tag lines up over the first letter of its word, and long lines wrap between words with the tags staying on their words.</p>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>You type</th><th>ListHive shows</th></tr></thead>
+  <tbody>
+    <tr><td><code>[G]Amazing [C]Grace, [D]how sweet the sound</code></td><td><pre>G       C      D
+Amazing Grace, how sweet the sound</pre></td></tr>
+    <tr><td><code>[əˈmeɪzɪŋ]Amazing [ɡreɪs]Grace</code></td><td><pre>əˈmeɪzɪŋ ɡreɪs
+Amazing  Grace</pre></td></tr>
+    <tr><td><code>[1]C [2]D [3]E</code></td><td><pre>1 2 3
+C D E</pre></td></tr>
+  </tbody>
+</table>
+</div>
+
+<ul class="prose">
+  <li><strong>Inside a word.</strong> <code>Ama[C]zing</code> puts the C over the <em>z</em>.</li>
+  <li><strong>Several lines.</strong> Each line of the field is shown with its own row of tags.</li>
+  <li><strong>A real bracket.</strong> Type <code>\[</code> to show a <code>[</code> as text instead of starting a tag.</li>
+  <li><strong>Hide the tags while playing.</strong> When you <a href="playback.html">play a list</a>, the tag button next to the text-size buttons hides or shows the tags. ListHive remembers the choice separately for each list.</li>
+  <li><strong>Sharing as text</strong> puts the tags on their own line above the words.</li>
+</ul>
+
+<h2 id="summary">Summary fields</h2>
+<p>A <code>summary</code> field works something out from <strong>another field</strong> of the same library: a total, an average, a count, the earliest date and so on. It has no box to fill in on an item. Instead, its result is shown in a <a href="my-lists.html#summary-card">summary card at the bottom of each list</a> that uses the library, worked out from the items in that list.</p>
+
+<ol class="prose">
+  <li>On the <span class="ui">Fields</span> screen tap <span class="ui">Add Field</span>, name it (for example <em>Total time</em>) and choose the type <span class="ui">summary</span>.</li>
+  <li>Open the <span class="ui">FIELD TO SUMMARISE</span> list and pick one field, for example <em>Time (min)</em>.</li>
+  <li>Open the <span class="ui">SUMMARY TYPES</span> list and tick what to work out. You can tick several, for example Sum, Average and Maximum. The choices depend on the kind of field you picked.</li>
+  <li>Tap <span class="ui">Add Field</span>. Add as many summary fields as you like.</li>
+</ol>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Field you summarise</th><th>Summary types</th><th>Example</th></tr></thead>
+  <tbody>
+    <tr><td><code>number</code></td><td>Sum, Average, Minimum, Maximum, Median, Range, Count, Count unique</td><td>Time (min) &rarr; Sum: <em>145</em></td></tr>
+    <tr><td><code>date</code></td><td>Earliest, Latest, Span (days from the earliest to the latest), Count, Count unique</td><td>Next Order &rarr; Earliest: <em>2 Oct 2026</em></td></tr>
+    <tr><td><code>boolean</code></td><td>Count yes, Count no, Percent yes, Count</td><td>Favourite &rarr; Percent yes: <em>4 of 10 (40%)</em></td></tr>
+    <tr><td><code>select_list</code></td><td>Count, Count unique, Most common, Breakdown</td><td>Cuisine &rarr; Breakdown: <em>Italian 3 · Greek 2 · Indian 1</em></td></tr>
+    <tr><td><code>multi_select</code> (tags)</td><td>Count, Count unique tags, Total tags, Most common tag, Breakdown</td><td>Tags &rarr; Most common tag: <em>quick (6)</em></td></tr>
+    <tr><td><code>text</code></td><td>Count, Count unique, Most common</td><td>Recipe &rarr; Count: <em>10</em></td></tr>
+    <tr><td><code>email</code>, <code>phone</code>, <code>url</code></td><td>Count, Count unique</td><td>Source &rarr; Count: <em>7</em></td></tr>
+    <tr><td><code>picture_group</code>, <code>url_group</code></td><td>Count, Total entries</td><td>Gallery &rarr; Total entries: <em>34 in 8 items</em></td></tr>
+    <tr><td>Every other type</td><td>Count</td><td>How-to Video &rarr; Count: <em>5</em></td></tr>
+  </tbody>
+</table>
+</div>
+
+<ul class="prose">
+  <li><strong>Range</strong> shows the lowest and highest value and how far apart they are, for example <em>30 – 60 (spread 30)</em>. <strong>Count</strong> is the number of items that have a value in the field. <strong>Breakdown</strong> lists each value with how many items have it, the most frequent first.</li>
+  <li><strong>Which items are counted.</strong> Every library item and <a href="my-lists.html#local-entry">local entry</a> in the list or group you are looking at, whether ticked as done or not. Notes, photos, section headings and other items are left out.</li>
+  <li><strong>Values changed for one list.</strong> If you changed a value just for this list while <a href="playback.html">playing</a> it, that changed value is the one counted.</li>
+  <li><strong>Showing and hiding.</strong> Use <a href="my-lists.html#visibility">field visibility</a>: the <strong>View</strong> box shows or hides a summary in the card, the <strong>Share</strong> box includes it when you share.</li>
+  <li><strong>Renaming and deleting.</strong> Rename the summarised field and the summary follows it. Delete it and the summary stops showing until you open the summary field and pick another field.</li>
+  <li><strong>Changing the summarised field's type.</strong> If a summary type no longer fits (for example a Sum on a field you turned into text), a Count is shown in its place until you choose again.</li>
+</ul>
+
 <h2>Things worth knowing</h2>
 <ul class="prose">
   <li><strong>Choosing between select list and tags.</strong> Use a <code>select_list</code> when every item has exactly one answer from a short, fixed set (Cuisine, Difficulty, Status). Use <code>multi_select</code> when an item can have several labels and you want to invent new ones as you go (Tags).</li>
-  <li><strong>Which types can be the primary field?</strong> Only text, number, date, url, email, phone and gps_location. See <a href="libraries.html#primary">The primary field</a>.</li>
+  <li><strong>Which types can be the primary field?</strong> Only text, number, date, url, email, phone and gps_location (not url_group, tagged_text or summary). See <a href="libraries.html#primary">The primary field</a>.</li>
   <li><strong>Empty fields.</strong> A field with no value is hidden when you view a library item. When you <a href="playback.html">play a list</a>, empty fields show <em>Long press to add</em> so you can fill them in on the spot.</li>
   <li><strong>Copying.</strong> Double-tap any value to copy it to the clipboard.</li>
   <li><strong>Changing a field's type later</strong> is allowed, but values already saved stay as they were typed. For example, text like <em>“about 20”</em> won't become a number.</li>

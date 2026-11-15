@@ -137,6 +137,16 @@
   <p>For photo, video, audio or file columns, put just the <strong>file name</strong> in the cell (e.g. <code>risotto.jpg</code>). For a gallery, separate several names with <code>|</code>. After you pick the CSV, <span class="ui">Locate Media Files</span> asks where those files are: a folder on your phone, a web address they can be downloaded from, or nowhere (text only).</p>
 </div>
 
+<h3>Several links and tagged text in a CSV</h3>
+<div class="prose">
+  <p>For a <code>url_group</code> column, put all the links in one cell separated by <code>|</code>, for example <code>https://youtu.be/abc|https://example.com/recipe</code>. For a <code>tagged_text</code> column, type the text with its tags as usual, for example <code>[G]Amazing [C]Grace, [D]how sweet the sound</code>. When <span class="ui">Add new fields found in CSV</span> creates new fields, cells like these are recognised as url_group and tagged_text automatically.</p>
+</div>
+
+<h3>Summary fields and CSV</h3>
+<div class="prose">
+  <p>A <a href="field-types.html#summary">summary field</a> has no value on an item, so it has no column in a CSV or in the template. Summary fields do travel with a <code>.listhive</code> file.</p>
+</div>
+
 <h2 id="csv-export">Download a CSV template</h2>
 <div class="prose">
   <p>In the same <span class="ui">CSV</span> sheet, <span class="ui">Download CSV Template</span> saves a spreadsheet with the library's columns. It contains every existing item, or just the headings if the library is empty. Fill it in on a computer and import it back. It's also a handy way to get your data into a spreadsheet.</p>
