@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Field types · ListHive Help</title>
-<meta name="description" content="All 16 field types, what they store and how they look.">
+<meta name="description" content="All 19 field types, what they store and how they look.">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noai, noimageai">
 <link rel="stylesheet" href="style.css">
@@ -36,14 +36,14 @@
   <tbody>
     <tr><td><code>text</code></td><td>Short text: names, titles, codes</td><td>A one-line box</td><td>Label and value on one row</td><td>Recipe: <em>Greek Salad</em></td></tr>
     <tr><td><code>multiline_text</code></td><td>Longer text with line breaks</td><td>A bigger box</td><td>A block of text under the label</td><td>Ingredients, Method</td></tr>
-    <tr><td><code>tagged_text</code></td><td>Text with small notes above words: chords over lyrics, pronunciation, numbering</td><td>Type a tag in square brackets before its word, e.g. <code>[G]Amazing</code>; the <span class="ui">[ ]</span> button inserts one</td><td>Each tag sits above the first letter of its word. See <a href="#tagged-text">Tagged text</a></td><td>Lyrics</td></tr>
+    <tr><td><code>tagged_text</code></td><td>Text with small notes above words: chords over lyrics, pronunciation, numbering</td><td>Type a tag in square brackets before its word, e.g. <code>[G]Amazing</code>; the <span class="ui">[ ]</span> button inserts one, and the scan button reads text from a photo</td><td>Each tag sits above the first letter of its word. See <a href="#tagged-text">Tagged text</a></td><td>Lyrics</td></tr>
     <tr><td><code>number</code></td><td>Amounts, counts, prices, minutes</td><td>A number keypad</td><td>Right-aligned value</td><td>Time (min): <em>15</em></td></tr>
-    <tr><td><code>date</code></td><td>Dates</td><td>Type as <code>YYYY-MM-DD</code>, e.g. <code>2026-10-02</code></td><td>As entered</td><td>Next Order</td></tr>
+    <tr><td><code>date</code></td><td>Dates</td><td>Tap the box and pick from a calendar</td><td>A readable date in your phone's format, e.g. <em>Oct 2, 2026</em></td><td>Next Order</td></tr>
     <tr><td><code>boolean</code></td><td>Yes / no questions</td><td>A switch</td><td>A green <em>Yes</em> or red <em>No</em> chip</td><td>Favourite, Open Sundays</td></tr>
     <tr><td><code>select_list</code></td><td>One choice from a fixed set</td><td>Pick from a drop-down of <a href="libraries.html#allowed-values">allowed values</a></td><td>A single chip</td><td>Cuisine: <em>Italian</em></td></tr>
     <tr><td><code>multi_select</code></td><td>Tags: any number of free-form labels</td><td>Type a tag and tap <span class="ui">Add</span>; repeat</td><td>A row of chips</td><td>Tags: <em>vegetarian, quick</em></td></tr>
-    <tr><td><code>image</code></td><td>One photo</td><td><span class="ui">Choose Image</span>: camera, gallery or files</td><td>Full-width photo; tap to zoom</td><td>Photo</td></tr>
-    <tr><td><code>picture_group</code></td><td>A gallery of photos</td><td><span class="ui">Add Photos</span> (pick several at once)</td><td>Thumbnails with a <em>+2</em> counter; tap to browse</td><td>Gallery</td></tr>
+    <tr><td><code>image</code></td><td>One photo</td><td><span class="ui">Camera</span> (<a href="my-lists.html#camera">crop or turn it</a> first) or <span class="ui">Choose Photo</span> from your gallery</td><td>Full-width photo; tap to zoom</td><td>Photo</td></tr>
+    <tr><td><code>picture_group</code></td><td>A gallery of photos</td><td><span class="ui">Camera</span> (one photo per tap) or <span class="ui">Choose Photos</span> (several at once from your gallery)</td><td>Thumbnails with a <em>+2</em> counter; tap to browse</td><td>Gallery</td></tr>
     <tr><td><code>video</code></td><td>A video clip</td><td><span class="ui">Choose Video</span></td><td>A built-in player</td><td>How-to Video</td></tr>
     <tr><td><code>audio</code></td><td>A sound or voice recording</td><td><span class="ui">Choose Audio</span></td><td>A built-in player with speed buttons (0.5× to 2×)</td><td>Voice Memo</td></tr>
     <tr><td><code>file</code></td><td>Any document: PDF, spreadsheet…</td><td><span class="ui">Choose File</span></td><td>Icon, file type and an <span class="ui">Open File</span> button</td><td>Price List (PDF)</td></tr>
@@ -63,7 +63,13 @@
 </div>
 
 <h2 id="tagged-text">Tagged text</h2>
-<p>A <code>tagged_text</code> field shows short tags above the words they belong to. Put the tag in square brackets <strong>right before</strong> the word. Each tag lines up over the first letter of its word, and long lines wrap between words with the tags staying on their words.</p>
+<div class="step">
+  <div class="prose">
+    <p>A <code>tagged_text</code> field shows short tags above the words they belong to. Put the tag in square brackets <strong>right before</strong> the word. Each tag lines up over the first letter of its word, and long lines wrap between words with the tags staying on their words.</p>
+    <p>Under the box, the <span class="ui">[ ]</span> button inserts a tag at the cursor, the scan button next to it reads words from a photo, and <span class="ui">PREVIEW</span> shows how it will look.</p>
+  </div>
+  <figure class="shot"><img src="img/field-01-tagged-text.webp" alt="Tagged text editor with [G]Amazing [C]Grace, the scan and [ ] buttons, and a preview with the chords above the words" width="600" height="1224" loading="lazy"><figcaption>Typing tags, with a live preview</figcaption></figure>
+</div>
 
 <div class="table-wrap">
 <table>
@@ -82,6 +88,7 @@ C D E</pre></td></tr>
 <ul class="prose">
   <li><strong>Inside a word.</strong> <code>Ama[C]zing</code> puts the C over the <em>z</em>.</li>
   <li><strong>Several lines.</strong> Each line of the field is shown with its own row of tags.</li>
+  <li><strong>Scan words from a photo.</strong> The scan button next to <span class="ui">[ ]</span> reads text from a photo, such as a printed song sheet, and puts it where the cursor is. Then add your tags. See <a href="my-lists.html#scan">Scan text from a photo</a>.</li>
   <li><strong>A real bracket.</strong> Type <code>\[</code> to show a <code>[</code> as text instead of starting a tag.</li>
   <li><strong>Hide the tags while playing.</strong> When you <a href="playback.html">play a list</a>, the tag button next to the text-size buttons hides or shows the tags. ListHive remembers the choice separately for each list.</li>
   <li><strong>Sharing as text</strong> puts the tags on their own line above the words.</li>

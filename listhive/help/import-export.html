@@ -67,16 +67,31 @@
     <ul>
       <li><span class="ui">Merge</span> (default): add only the items you don't already have, matched by <a href="libraries.html#primary">primary field</a>. Your existing items aren't changed.</li>
       <li><span class="ui">Create New</span>: import it as a separate library called e.g. <em>Recipe Box (2)</em>.</li>
-      <li><span class="ui">Overwrite</span>: replace your matching items with the file's version, and add any new ones.</li>
+      <li><span class="ui">Overwrite</span>: replace your matching items with the file's version, and add any new ones. You can <a href="#review-overwrite">choose which items</a> are replaced.</li>
     </ul>
     <p><strong>For a list:</strong></p>
     <ul>
-      <li><span class="ui">Add Groups</span>: bring the file's groups into your list. A group with exactly the same name as one of yours is merged into it; other groups are added as new ones.</li>
+      <li><span class="ui">Add Groups</span> (default): bring the file's groups into your list. A group with exactly the same name as one of yours gets the file's new items added to it; items already in it are left as they are. Other groups are added as new ones.</li>
       <li><span class="ui">Create New</span>: import it as a separate list.</li>
+      <li><span class="ui">Overwrite</span>: like Add Groups, but items already in a same-named group also take the file's values and done ticks. You can <a href="#review-overwrite">choose which items</a>.</li>
     </ul>
     <div class="note"><p>Merge and Overwrite only fill fields your library already has. If the file's library has extra fields, choose <span class="ui">Create New</span> to keep them.</p></div>
   </div>
-  <figure class="shot"><img src="img/import-02-conflicts.webp" alt="Import Conflicts sheet for the Recipe Box: Merge, Create New or Overwrite" width="600" height="1300" loading="lazy"><figcaption>Recipe Box already exists</figcaption></figure>
+  <figure class="shot"><img src="img/import-02-conflicts.webp" alt="Import Conflicts sheet: Recipe Box set to Overwrite, with Overwriting 9 of 9 matching items and a Review link" width="600" height="1300" loading="lazy"><figcaption>Recipe Box already exists</figcaption></figure>
+</div>
+
+<h3 id="review-overwrite">Choose which items are overwritten</h3>
+<div class="step">
+<div class="prose">
+  <p>When you pick <span class="ui">Overwrite</span>, a line under it shows how many matching items will be replaced, for example <em>Overwriting 12 of 15 matching items</em>. Everything is included unless you change it.</p>
+  <ol class="steps">
+    <li>Tap <span class="ui">Review</span> on that line. <span class="ui">Choose items to overwrite</span> lists the matching items, under the library's name or, for a list, under each group.</li>
+    <li>Untick the items you want to keep as they are. <span class="ui">All</span> / <span class="ui">None</span> next to each heading ticks or clears that whole section, and the search box finds an item quickly.</li>
+    <li>Tap <span class="ui">Done</span>, then <span class="ui">Import</span>.</li>
+  </ol>
+  <p>Unticked items are left exactly as they are, just as with <span class="ui">Merge</span>. New items in the file are always added. If nothing matches, the line says so and nothing is replaced.</p>
+</div>
+  <figure class="shot"><img src="img/import-03-overwrite-review.webp" alt="Choose items to overwrite: Recipe Box, 7 of 9 selected, Greek Salad and French Omelette unticked" width="600" height="1300" loading="lazy"><figcaption>Keep two recipes as they are</figcaption></figure>
 </div>
 
 <h2 id="samples">Get the sample lists back</h2>

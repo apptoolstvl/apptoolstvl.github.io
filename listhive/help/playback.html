@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Playing a list · ListHive Help</title>
-<meta name="description" content="Step through a list one item at a time, mark items done and adjust values for one occasion.">
+<meta name="description" content="Step through a list one item at a time, mark items done, Quick Jump to related items and adjust values for one occasion.">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noai, noimageai">
 <link rel="stylesheet" href="style.css">
@@ -36,6 +36,7 @@
     <li><a href="#move">Moving through the list</a></li>
     <li><a href="#done">Marking items done</a></li>
     <li><a href="#cards">What each kind of item looks like</a></li>
+    <li><a href="#quick-jump">Quick Jump: hop to a related item and back</a></li>
     <li><a href="#override">Changing a value just for this list</a></li>
     <li><a href="#tools">Text size, field order and usage</a></li>
   </ol>
@@ -49,6 +50,7 @@
       <li>The bar at the top shows how far through you are, e.g. <em>1 of 11</em>.</li>
       <li>Scroll down within an item to see all its fields: the whole method, ingredients and photos.</li>
       <li>Tap a photo to open it full screen: pinch to zoom, double-tap to reset.</li>
+      <li>An item with a <a href="#quick-jump">Quick Jump</a> shows a <span class="ui">Jump to …</span> button that takes you to a related item and back.</li>
       <li><strong>Double-tap</strong> any value to copy it.</li>
     </ul>
   </div>
@@ -80,6 +82,48 @@
   <figure class="shot"><img src="img/play-07-local-entry.webp" alt="Grandma's Lemon Cake local entry" width="600" height="1224" loading="lazy"><figcaption><strong>Local entry</strong>: marked at the top</figcaption></figure>
 </div>
 <p class="prose">A <strong>file</strong> shows its name with an <span class="ui">Open in App</span> button, and a <strong>photo</strong> fills the card with its description underneath. A <a href="my-lists.html#more-types">picture group, audio file or other typed item</a> shows its type at the top, then its title and value. The slower speeds, 0.5× and 0.7×, keep the original pitch, so music and voices sound normal, just slower.</p>
+
+<h2 id="quick-jump">Quick Jump: hop to a related item and back</h2>
+<div class="prose">
+  <p>Some items go together: a recipe and the sauce it needs, a song and its chord chart, a lesson and its worksheet. A <strong>Quick Jump</strong> links an item to one other place, so while you play the list you can hop there and come straight back. In <em>This Week's Meals</em>, for example, Tuesday's <em>Weeknight Chicken Curry</em> jumps to the <em>Method</em> of Wednesday's <em>Ginger Vegetable Stir Fry</em>, which uses the same prep.</p>
+
+  <h3>Set up a Quick Jump</h3>
+  <ol class="steps">
+    <li>In the list or group, <strong>long-press</strong> the item and choose <span class="ui">Quick Jump…</span>.</li>
+    <li>Under <span class="ui">LIST</span> (and <span class="ui">GROUP</span>, for a list with groups) choose where the target is. It can be in this list or any other list.</li>
+    <li>Under <span class="ui">CHOOSE TARGET</span>, tap where to jump:
+      <ul>
+        <li><span class="ui">Start of</span> a group, or a whole list (which opens that list's groups);</li>
+        <li>or one <strong>item</strong>. Search helps in a long list. For a library item or <a href="my-lists.html#local-entry">local entry</a>, you then choose <span class="ui">Whole item</span> or one of its fields, such as <em>Method</em> or <em>Photo</em>.</li>
+      </ul>
+    </li>
+    <li>Your choice appears in the <span class="ui">TARGET</span> box at the top. Tap <span class="ui">Save</span>. Nothing is saved until you do, and leaving with an unsaved choice asks before discarding it.</li>
+  </ol>
+  <p>Each item has one Quick Jump. To change it, long-press the item and choose <span class="ui">Change Quick Jump</span>; the screen opens on the current target. To take it off, choose <span class="ui">Remove Quick Jump</span>.</p>
+</div>
+<div class="shots">
+  <figure class="shot"><img src="img/play-11-quick-jump-set.webp" alt="Set Quick Jump Target with the new target Ginger Vegetable Stir Fry · Method ticked" width="600" height="1224" loading="lazy"><figcaption>Choosing the target, then Save</figcaption></figure>
+  <figure class="shot"><img src="img/play-12-quick-jump-field.webp" alt="Choose Field: Whole item, Cuisine, Time, Difficulty, Photo, Serves, Ingredients, Method" width="600" height="1224" loading="lazy"><figcaption>For a library item, pick the whole item or one field</figcaption></figure>
+</div>
+<div class="prose">
+  <h3>Jump and come back</h3>
+  <ul>
+    <li>An item with a Quick Jump shows a <span class="ui">Jump to …</span> button under its content, naming the target. Items without one look exactly as before.</li>
+    <li>Tap it and the player opens the target, briefly highlighting it. If the target is a field, the player scrolls to that field; a photo or picture-group field opens full screen straight away.</li>
+    <li>A <span class="ui">Back to …</span> button appears above <span class="ui">Prev</span> and <span class="ui">Next</span>. Tap it to return to the item you jumped from, at the same scroll position, and carry on as normal.</li>
+    <li>You can jump again from the target. <span class="ui">Back</span> then steps back one jump at a time.</li>
+    <li>The same <span class="ui">Jump to …</span> button is shown at the bottom of the full-screen photo viewer, so you can jump without closing the photo first.</li>
+  </ul>
+</div>
+<div class="shots">
+  <figure class="shot"><img src="img/play-13-quick-jump-link.webp" alt="Weeknight Chicken Curry in the player with a Jump to Ginger Vegetable Stir Fry · Method button" width="600" height="1224" loading="lazy"><figcaption>The Jump to … button under the item</figcaption></figure>
+  <figure class="shot"><img src="img/play-14-quick-jump-arrive.webp" alt="The player on Ginger Vegetable Stir Fry, Method highlighted, with Back to Weeknight Chicken Curry above Prev and Next" width="600" height="1224" loading="lazy"><figcaption>Arrived at the Method, with Back ready</figcaption></figure>
+</div>
+<div class="prose">
+  <div class="note"><span class="callout-title">When the button doesn't show</span>
+  <p>If the target has been deleted, or wasn't included in a list someone shared with you, the item shows no <span class="ui">Jump to …</span> button. Its Quick Jump is kept, so long-press the item to change or remove it.</p></div>
+  <p><strong>Copies and shared files.</strong> <span class="ui">Duplicate</span> and <span class="ui">Copy to…</span> keep an item's Quick Jump. When you duplicate a whole list or group, jumps between its items point to the new copies. A shared <a href="sharing.html#export-file">.listhive file</a> keeps the jumps whose target is in the file.</p>
+</div>
 
 <h2 id="override">Changing a value just for this list</h2>
 <div class="step">
